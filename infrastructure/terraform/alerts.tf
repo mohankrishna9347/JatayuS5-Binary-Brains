@@ -22,7 +22,7 @@ resource "aws_cloudwatch_metric_alarm" "high_cpu" {
   evaluation_periods  = var.cpu_evaluation_periods
   metric_name         = "CPUUtilization"
   namespace           = "AWS/EC2"
-  period              = "300"
+  period              = "60"
   statistic           = "Average"
   threshold           = var.cpu_threshold
   alarm_description   = "This metric monitors EC2 CPU utilization for instance ${local.instance_ids[count.index]}"
@@ -48,9 +48,9 @@ resource "aws_cloudwatch_metric_alarm" "high_memory" {
   alarm_name          = "high-memory-utilization-${substr(local.instance_ids[count.index], -8, 8)}"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = var.memory_evaluation_periods
-  metric_name         = "MemoryUtilization"
+  metric_name         = "mem_used_percent"
   namespace           = "CWAgent"
-  period              = "300"
+  period              = "60"
   statistic           = "Average"
   threshold           = var.memory_threshold
   alarm_description   = "This metric monitors memory utilization for instance ${local.instance_ids[count.index]}"
@@ -76,7 +76,7 @@ resource "aws_cloudwatch_metric_alarm" "low_disk_space" {
   alarm_name          = "low-disk-space-${substr(local.instance_ids[count.index], -8, 8)}"
   comparison_operator = "LessThanThreshold"
   evaluation_periods  = var.disk_evaluation_periods
-  metric_name         = "DiskSpaceUtilization"
+  metric_name         = "disk_used_percent"
   namespace           = "CWAgent"
   period              = "300"
   statistic           = "Average"

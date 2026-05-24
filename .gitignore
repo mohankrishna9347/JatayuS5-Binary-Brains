@@ -327,3 +327,12 @@ NOTES.md
 # Version control
 .git/
 .gitignore_global
+
+
+.env
+node_modules/
+.terraform/
+*.tfstate
+venv/
+__pycache__/
+*.pem

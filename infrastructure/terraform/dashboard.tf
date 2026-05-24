@@ -7,13 +7,20 @@ locals {
   
   memory_metrics = [
     for instance_id in data.aws_instances.monitored_instances.ids : 
-    ["CWAgent", "MemoryUtilization", "InstanceId", instance_id]
+    ["CWAgent", "mem_used_percent", "InstanceId", instance_id]
   ]
   
-  disk_metrics = [
-    for instance_id in data.aws_instances.monitored_instances.ids : 
-    ["CWAgent", "DiskSpaceUtilization", "InstanceId", instance_id]
+ disk_metrics = [
+  for instance_id in data.aws_instances.monitored_instances.ids : 
+  [
+    "CWAgent",
+    "disk_used_percent",
+    "InstanceId", instance_id,
+    "device", "xvda1",
+    "fstype", "ext4",
+    "path", "/"
   ]
+]
   
   network_in_metrics = [
     for instance_id in data.aws_instances.monitored_instances.ids : 
@@ -290,7 +297,7 @@ resource "aws_cloudwatch_dashboard" "per_instance" {
         height = 6
         properties = {
           metrics = [
-            ["CWAgent", "MemoryUtilization", "InstanceId", data.aws_instances.monitored_instances.ids[count.index]]
+            ["CWAgent", "mem_used_percent", "InstanceId", data.aws_instances.monitored_instances.ids[count.index]]
           ]
           view    = "timeSeries"
           region  = var.aws_region
@@ -307,7 +314,7 @@ resource "aws_cloudwatch_dashboard" "per_instance" {
         height = 6
         properties = {
           metrics = [
-            ["CWAgent", "DiskSpaceUtilization", "InstanceId", data.aws_instances.monitored_instances.ids[count.index]]
+            ["CWAgent", "disk_used_percent", "InstanceId", data.aws_instances.monitored_instances.ids[count.index]]
           ]
           view    = "timeSeries"
           region  = var.aws_region

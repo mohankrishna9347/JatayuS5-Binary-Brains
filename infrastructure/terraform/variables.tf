@@ -91,7 +91,7 @@ variable "network_in_threshold" {
 variable "cpu_evaluation_periods" {
   description = "Number of periods for CPU alarm evaluation"
   type        = number
-  default     = 2
+  default     = 1
   
   validation {
     condition = var.cpu_evaluation_periods >= 1 && var.cpu_evaluation_periods <= 5
@@ -102,7 +102,7 @@ variable "cpu_evaluation_periods" {
 variable "memory_evaluation_periods" {
   description = "Number of periods for memory alarm evaluation"
   type        = number
-  default     = 2
+  default     = 1
   
   validation {
     condition = var.memory_evaluation_periods >= 1 && var.memory_evaluation_periods <= 5

@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+boto3
+python-dotenv
+openai
+google-generativeai
+pydantic
+requests
